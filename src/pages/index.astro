@@ -227,6 +227,13 @@ const schemaGraph = {
   /* ============ MOBILE-NATIVE PASS ============ */
   html { -webkit-text-size-adjust: 100%; }
   * { -webkit-tap-highlight-color: rgba(224,83,30,.13); }
+  /* hero quote box (3 Dec 2026): their own photo, quote form that takes drawings */
+  .hero-ticks .tick { display:inline-block; width:7px; height:7px; background:var(--accent); margin-right:.55rem; vertical-align:middle; }
+  .hero-drop { border:1.5px dashed #c9c5bd; background:#fff; }
+  .hero-drop:hover, .hero-drop:focus-within { border-color: var(--accent); }
+  .hero-img { transform:none !important; object-position:center 55% !important; }
+  .hero-scrim { background: linear-gradient(90deg, rgba(12,13,16,.86) 0%, rgba(12,13,16,.62) 55%, rgba(12,13,16,.45) 100%) !important; }
+  @media (max-width:639px){ .hero-scrim { background: linear-gradient(180deg, rgba(12,13,16,.78) 0%, rgba(12,13,16,.72) 50%, rgba(12,13,16,.88) 100%) !important; } }
   a, button, summary, label, select { touch-action: manipulation; }
   /* 16px minimum stops iOS Safari zooming the page on field focus */
   input, select, textarea { font-size: 16px; }
@@ -325,19 +332,38 @@ const schemaGraph = {
   <div class="relative min-h-[88svh] sm:min-h-[86vh] lg:min-h-[88vh] flex items-end overflow-hidden bg-[#0c0d10]">
     <img src={home.hero.image} alt="Offer Fabrications branded HiLux beside a custom-built generator enclosure" class="absolute inset-0 imgcover hero-img" />
     <div class="absolute inset-0 hero-scrim"></div>
-    <div class="relative z-10 w-full max-w-[1280px] mx-auto px-5 sm:px-6 pb-11 sm:pb-16 lg:pb-24 text-white">
-      <div class="max-w-3xl">
-        <div class="kicker on-dark mb-4 sm:mb-6">{home.hero.kicker}</div>
-        <h1 class="h-hero font-display">{home.hero.titleLine1}<br/>{home.hero.titleLine2}<br/>{home.hero.titleLine3}</h1>
-        <p class="lead !text-white/80 mt-4 sm:mt-6 max-w-xl">{home.hero.sub}</p>
-        <div class="mt-6 sm:mt-9 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:gap-3">
-          <a href="#contact" class="btn btn-light w-full sm:w-auto">{home.hero.ctaPrimary}</a>
-          <a href="#work" class="btn btn-outline-light w-full sm:w-auto">{home.hero.ctaSecondary}</a>
+    <div class="relative z-10 w-full max-w-[1280px] mx-auto px-5 sm:px-6 pt-10 pb-9 sm:pt-14 sm:pb-16 lg:pt-16 lg:pb-20 text-white">
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div class="lg:col-span-7">
+          <div class="kicker on-dark mb-4 sm:mb-6">{home.hero.kicker}</div>
+          <h1 class="h-hero font-display">{home.hero.titleLine1}<br/>{home.hero.titleLine2}<br/>{home.hero.titleLine3}</h1>
+          <p class="lead !text-white/80 mt-4 sm:mt-6 max-w-xl">{home.hero.sub}</p>
+          <ul class="hero-ticks mt-6 sm:mt-8 hidden sm:flex flex-wrap gap-x-6 gap-y-2 text-[10.5px] font-semibold tracking-[0.16em] uppercase text-white/85">
+            <li><span class="tick"></span>Aboriginal-owned</li>
+            <li><span class="tick"></span>Supply Nation Certified</li>
+            <li><span class="tick"></span>Workshop-built in Bibra Lake</li>
+          </ul>
         </div>
-        <a href="/aboriginal-owned-fabrication/" class="mt-5 sm:mt-7 inline-flex items-center gap-2.5 text-[11px] sm:text-[12.5px] font-semibold tracking-wide uppercase text-white/90 border border-white/25 rounded-full pl-3 pr-4 py-2.5 hover:border-white/60 transition">
-          <span class="w-1.5 h-1.5 rounded-full" style="background:var(--accent)"></span>
-          Proudly Aboriginal-owned · Supply Nation Certified
-        </a>
+        <div class="lg:col-span-5 lg:pl-6">
+          <div class="hero-quote bg-white text-[var(--ink)] rounded-[3px] p-5 sm:p-7 shadow-2xl">
+            <h2 class="font-display font-bold text-[1.45rem] sm:text-[1.6rem] leading-tight">Send us the job</h2>
+            <p class="text-[.92rem] muted mt-1 mb-4 leading-snug">Drawings, photos or just a description. We come back with a quote.</p>
+            <form name="quote-hero" method="POST" action="/success/" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" class="space-y-3" id="heroQuote">
+              <input type="hidden" name="form-name" value="quote-hero" />
+              <input type="hidden" name="page" value="Home page (top quote box)" />
+              <p class="hidden"><label>Don’t fill this out if you’re human: <input name="bot-field" /></label></p>
+              <input name="name" required autocomplete="name" placeholder="Name" aria-label="Name" class="w-full bg-white border line rounded-[3px] px-4 py-3 text-[1rem] focus:outline-none focus:border-[var(--accent)]" />
+              <input name="contact" required autocomplete="off" placeholder="Phone or email" aria-label="Phone or email" class="w-full bg-white border line rounded-[3px] px-4 py-3 text-[1rem] focus:outline-none focus:border-[var(--accent)]" />
+              <label class="hero-drop flex flex-col items-center justify-center text-center rounded-[3px] px-4 py-3.5 cursor-pointer" for="heroFile">
+                <span class="font-semibold text-[.92rem] accent" id="heroFileLabel">Attach drawings or photos</span>
+                <span class="text-[.8rem] muted">PDF, DWG, JPG. Up to 8MB</span>
+                <input id="heroFile" type="file" name="drawings" accept=".pdf,.dwg,.dxf,.jpg,.jpeg,.png,.heic,image/*,application/pdf" class="sr-only" />
+              </label>
+              <button type="submit" class="btn w-full !py-4 text-base text-white" style="background:var(--accent)">Request a quote</button>
+              <p class="text-xs muted text-center">Or call <a href={phoneTel} class="accent font-semibold">{home.business.phone}</a> · Mon–Fri, 7:30am–4pm</p>
+            </form>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -660,6 +686,10 @@ const schemaGraph = {
   menu.querySelectorAll('.menu-item').forEach(a => a.addEventListener('click', closeM));
   // sticky action bar stays out of the way while the hero CTAs are on screen
   const bar = document.getElementById('mobileBar');
+
+  // hero quote box: show the chosen file's name
+  (function(){ var f=document.getElementById('heroFile'), l=document.getElementById('heroFileLabel');
+    if(f&&l) f.addEventListener('change', function(){ l.textContent = f.files && f.files[0] ? f.files[0].name : 'Attach drawings or photos'; }); })();
   const hero = document.getElementById('top');
   const barIO = new IntersectionObserver(([e]) => {
     bar.classList.toggle('show', !e.isIntersecting);
