@@ -687,6 +687,17 @@ const schemaGraph = {
   // sticky action bar stays out of the way while the hero CTAs are on screen
   const bar = document.getElementById('mobileBar');
 
+  // hero quote box: send in place (files included) then land on our own thank-you page,
+  // so the Request-a-quote conversion on /success/ always fires. Plain POST is the fallback.
+  (function(){ var qf=document.getElementById('heroQuote'); if(!qf) return;
+    qf.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var btn=qf.querySelector('button[type=submit]'); btn.disabled=true; btn.textContent='Sending…';
+      fetch('/', { method:'POST', body:new FormData(qf) })
+        .then(function(r){ if(!r.ok) throw new Error('send failed'); window.location.href='/success/'; })
+        .catch(function(){ HTMLFormElement.prototype.submit.call(qf); });
+    });
+  })();
   // hero quote box: show the chosen file's name
   (function(){ var f=document.getElementById('heroFile'), l=document.getElementById('heroFileLabel');
     if(f&&l) f.addEventListener('change', function(){ l.textContent = f.files && f.files[0] ? f.files[0].name : 'Attach drawings or photos'; }); })();
