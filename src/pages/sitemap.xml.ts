@@ -11,6 +11,7 @@ export async function GET() {
     { loc: `${SITE}/services/`, priority: "0.9" },
     ...services.map((s) => ({ loc: `${SITE}/services/${s.slug}/`, priority: "0.8" })),
     { loc: `${SITE}/locations/`, priority: "0.8" },
+    { loc: `${SITE}/privacy/`, priority: "0.3" },
     ...locations.map((l) => ({ loc: `${SITE}/locations/${l.slug}/`, priority: "0.7" })),
   ];
   const body =

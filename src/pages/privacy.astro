@@ -1,0 +1,41 @@
+---
+import Location from "../layouts/Location.astro";
+const SITE = "https://offerfabrications.com.au";
+const title = "Privacy policy | Offer Fabrications";
+const description = "How the Offer Fabrications website handles your personal information: quote forms, drawings you attach, visit counting and Google Ads.";
+---
+<Location title={title} description={description} canonical={SITE + "/privacy/"}>
+<style is:global>
+.legal{max-width:760px;margin:0 auto;padding:56px 24px 72px;line-height:1.7}
+.legal h1{font-size:clamp(2rem,5vw,3rem);line-height:1.05;margin:0 0 .4rem}
+.legal h2{font-size:1.25rem;margin:2rem 0 .5rem}
+.legal p,.legal li{font-size:1rem}
+.legal ul{padding-left:1.2rem;margin:.5rem 0 1rem}
+.legal li{margin:.35rem 0}
+.legal .upd{opacity:.65;font-size:.9rem}
+.legal a{text-decoration:underline}
+
+.legal h1,.legal h2{font-family:'Space Grotesk',sans-serif;letter-spacing:-0.01em} .legal a{color:var(--accent)}</style>
+<main class="legal">
+<h1>Privacy policy</h1><p class='upd'>Last updated: 18 December 2026</p>
+<p>This policy explains what personal information the Offer Fabrications website (offerfabrications.com.au) collects, what it is used for and who can see it. The website is run by Offer Fabrications (Unit 14/16 Salpietro Street, Bibra Lake WA 6163). It was built, and is looked after, by Intrlude.</p>
+<h2>1. What we collect</h2>
+<p><strong>When you send us an enquiry.</strong> The quote forms ask for your name, your phone number or email address and, on the longer forms, your message and any drawings or photos you attach (PDF, DWG, JPG and similar files). When you press send, they go to our form service, Netlify, which emails them to Offer Fabrications. We only use it to reply to you and do the work you asked about.</p>
+<p><strong>When you visit.</strong> We count visits so the website can be improved: the page you viewed, the website or link that sent you here, your device type, browser and screen width, how far you scrolled, how long you stayed and which links and buttons you tapped. This does not include your name, your IP address or anything you type. The counter uses a random code that lasts only until you close the tab (session storage) and sets no cookies.</p>
+<p><strong>Technical data.</strong> Netlify hosts the website. It sees technical data such as your IP address and browser type each time a page loads.</p>
+<h2>2. Who sees it</h2><ul>
+<li><strong>Netlify</strong> hosts the website and delivers enquiry forms by email.</li>
+<li><strong>Google</strong> (Google Ads) is told when an enquiry form is sent, so we can see which ads lead to enquiries. It does not receive what you typed.</li>
+<li><strong>Intrlude</strong> built and looks after the website, runs the visit counter and manages the Google Ads account.</li>
+<li><strong>Offer Fabrications</strong> receives your enquiry and replies to you.</li>
+</ul><p>We do not sell your information or use it for anything unrelated to your enquiry. We may share it where the law requires it.</p>
+<h2>3. Advertising and tracking</h2>
+<p>This website sets no advertising cookies of its own and does not load the Meta (Facebook) pixel. It does load the Google Ads tag, which records that someone visited the site and when a quote form is sent, so we can measure our Google ads. Google may use its own cookies for this under its own privacy policy. If a Meta pixel is ever added, this page will be updated first.</p>
+<h2>4. How long we keep it</h2>
+<p>Anonymous visit statistics are kept for up to 180 days and then deleted. Enquiries are kept for as long as they are needed to deal with your request and run the business, and you can ask us to delete yours.</p>
+<h2>5. Where it is stored</h2><p>The services above (hosting, email and the visit counter) run on systems that may be outside Australia. Visit statistics are kept on Intrlude's own systems in Australia.</p>
+<h2>6. Your rights and contact</h2>
+<p>You can ask us what we hold about you, to correct it or to delete it. Contact Offer Fabrications: phone <a href="tel:0476558458">0476 558 458</a> or email <a href="mailto:admin@offerfabrications.com">admin@offerfabrications.com</a>.</p>
+<h2>7. Changes</h2><p>If we change how the website handles personal information, we will update this page and the date at the top.</p>
+</main>
+</Location>

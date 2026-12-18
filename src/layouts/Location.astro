@@ -5,7 +5,7 @@ const home = homeData;
 const phoneTel = "tel:" + home.business.phoneHref;
 const mailTo = "mailto:" + home.business.email;
 
-const { title, description, canonical, schema, ogImage, quoteHref = "/#contact" } = Astro.props;
+const { title, description, canonical, schema, ogImage, quoteHref = "/#contact", robots = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" } = Astro.props;
 const img = ogImage || "https://offerfabrications.com.au/assets/img/hero-ute-generator.jpg";
 ---
 <!DOCTYPE html>
@@ -16,7 +16,7 @@ const img = ogImage || "https://offerfabrications.com.au/assets/img/hero-ute-gen
 <title>{title}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+<meta name="robots" content={robots} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={img} />
@@ -193,7 +193,7 @@ const img = ogImage || "https://offerfabrications.com.au/assets/img/hero-ute-gen
   <div class="border-t border-white/10">
     <div class="max-w-[1280px] mx-auto px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/45">
       <span>© <span id="yr"></span> Offer Fabrications. All rights reserved.</span>
-      <span>Website by <a href="https://intrlude.com.au" target="_blank" rel="noopener" class="text-white/70 hover:text-[var(--accent)] transition">Intrlude</a></span>
+      <span><a href="/privacy/" class="text-white/70 hover:text-[var(--accent)] transition">Privacy policy</a> · Website by <a href="https://intrlude.com.au" target="_blank" rel="noopener" class="text-white/70 hover:text-[var(--accent)] transition">Intrlude</a></span>
     </div>
   </div>
 </footer>
@@ -212,5 +212,6 @@ const img = ogImage || "https://offerfabrications.com.au/assets/img/hero-ute-gen
   document.getElementById('menuClose').addEventListener('click', closeM);
   menu.querySelectorAll('.menu-item').forEach(a => a.addEventListener('click', closeM));
 </script>
+<script is:inline src="/js/form-send.js" defer></script>
 </body>
 </html>

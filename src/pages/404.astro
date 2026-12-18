@@ -1,0 +1,15 @@
+---
+import Location from "../layouts/Location.astro";
+import homeData from "../../content/home.json";
+const home = homeData;
+---
+<Location title="Page not found | Offer Fabrications" description="Page not found." canonical="https://offerfabrications.com.au/" robots="noindex">
+<main style="text-align:center;padding:96px 24px 110px;max-width:640px;margin:0 auto">
+  <h1 style="font-family:'Space Grotesk',sans-serif;font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.05;letter-spacing:-0.02em;margin:0 0 1rem">Page not found</h1>
+  <p style="color:var(--muted);font-size:1.05rem;line-height:1.7;margin:0 0 2rem">That page doesn’t exist or has moved. Head back to the home page, or call us on <a href={"tel:" + home.business.phoneHref} class="accent" style="font-weight:600">{home.business.phone}</a> and we’ll point you the right way.</p>
+  <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap">
+    <a href="/" class="btn btn-primary">Back to home</a>
+    <a href="/#contact" class="btn btn-ghost">Request a quote</a>
+  </div>
+</main>
+</Location>

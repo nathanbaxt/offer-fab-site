@@ -665,7 +665,7 @@ const schemaGraph = {
   <div class="border-t border-white/10">
     <div class="max-w-[1280px] mx-auto px-5 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/45">
       <span>© <span id="yr"></span> Offer Fabrications. All rights reserved.</span>
-      <span>Website by <a href="https://intrlude.com.au" target="_blank" rel="noopener" class="text-white/70 hover:text-[var(--accent)] transition">Intrlude</a></span>
+      <span><a href="/privacy/" class="text-white/70 hover:text-[var(--accent)] transition">Privacy policy</a> · Website by <a href="https://intrlude.com.au" target="_blank" rel="noopener" class="text-white/70 hover:text-[var(--accent)] transition">Intrlude</a></span>
     </div>
   </div>
 </footer>
@@ -687,17 +687,6 @@ const schemaGraph = {
   // sticky action bar stays out of the way while the hero CTAs are on screen
   const bar = document.getElementById('mobileBar');
 
-  // hero quote box: send in place (files included) then land on our own thank-you page,
-  // so the Request-a-quote conversion on /success/ always fires. Plain POST is the fallback.
-  (function(){ var qf=document.getElementById('heroQuote'); if(!qf) return;
-    qf.addEventListener('submit', function(ev){
-      ev.preventDefault();
-      var btn=qf.querySelector('button[type=submit]'); btn.disabled=true; btn.textContent='Sending…';
-      fetch('/', { method:'POST', body:new FormData(qf) })
-        .then(function(r){ if(!r.ok) throw new Error('send failed'); window.location.href='/success/'; })
-        .catch(function(){ HTMLFormElement.prototype.submit.call(qf); });
-    });
-  })();
   // hero quote box: show the chosen file's name
   (function(){ var f=document.getElementById('heroFile'), l=document.getElementById('heroFileLabel');
     if(f&&l) f.addEventListener('change', function(){ l.textContent = f.files && f.files[0] ? f.files[0].name : 'Attach drawings or photos'; }); })();
@@ -711,5 +700,6 @@ const schemaGraph = {
   }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 </script>
+<script is:inline src="/js/form-send.js" defer></script>
 </body>
 </html>
